@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT SAHABAT - SDN GONDANG 1</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f5ff',
+                            100: '#e0ebff',
+                            500: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#0f294a',
+                            dark: '#0a192f'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f294a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(30, 64, 175, 0.2) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Glassmorphism styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom-radio input[type="radio"]:checked + label {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .custom-radio input[type="radio"]:checked + label .option-badge {
+            background-color: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        /* Formatting Pecahan Vertikal / Bertumpuk */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            padding: 0 4px;
+            font-size: 0.95em;
+            line-height: 1.1;
+            position: relative;
+            top: -1px;
+        }
+        .frac .top {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 2px 1px 2px;
+            display: block;
+            font-weight: 700;
+        }
+        .frac .bottom {
+            padding: 1px 2px 0 2px;
+            display: block;
+            font-weight: 700;
+        }
+        .mixed-frac {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col justify-between min-h-screen">
+
+    <div id="app" class="w-full flex-grow flex flex-col items-center justify-center p-2 sm:p-4 md:p-6 min-h-screen">
+        
+        <!-- ========================================== -->
+        <!-- VIEW 1: PORTAL LOGIN / FORM UJIAN (DEFAULT) -->
+        <!-- ========================================== -->
+        <div id="portal-view" class="w-full max-w-xl my-auto transition-all duration-300">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/40 shadow-2xl relative overflow-hidden">
+                <!-- Decorative Top Border Accent -->
+                <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400"></div>
+
+                <!-- Header Logo and Titles -->
+                <div class="text-center mb-6 pt-2">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-blue-100 via-white to-sky-100 p-1 shadow-md mb-3 border border-blue-200">
+                        <div class="w-full h-full rounded-full bg-white flex items-center justify-center border border-slate-200 overflow-hidden relative p-1">
+                            <!-- Logo SDN Gondang 1 -->
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiUAgnz3M-C0b4aP4NCccOVpRTBjimetBgZhyphenhyphenkGcMIcG3YY7RhacnjOZFFonylLQGbQ0LQHR7n4cOk7XN8mDb9YmRrXgJi5q7yZCEEKpQ4CYuB9WaZLCNw35_qVPvcRTizOMvZXsYVqmAOSfxDv9bUmpB9z_-2G3ecR_C1CONgsQ5-5U5NA2B9rpU4zfJnZ/w200-h200/sdn%20gng%201.png" 
+                                 alt="Logo SDN Gondang 1" 
+                                 class="w-full h-full object-contain"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/200x200/1e3a8a/ffffff?text=SDN+GONDANG+1';">
+                        </div>
+                    </div>
+                    <p class="text-xs font-bold tracking-widest text-slate-500 uppercase mb-1">SELAMAT DATANG DI PORTAL</p>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">CBT SAHABAT</h1>
+                    <h2 class="text-lg font-bold text-slate-700 mt-0.5">SDN GONDANG 1</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-amber-400 to-amber-500 mx-auto mt-2 rounded-full"></div>
+                </div>
+
+                <!-- Login & Selection Form -->
+                <form id="loginForm" onsubmit="handleStartExam(event)" class="space-y-4">
+                    
+                    <!-- Input Nama Lengkap -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" for="nama">
+                            NAMA LENGKAP
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-user text-sm"></i>
+                            </div>
+                            <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda" 
+                                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition-all placeholder:text-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- Kelas & No Absen Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Select Kelas -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" for="kelas">
+                                KELAS
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-school text-sm"></i>
+                                </div>
+                                <select id="kelas" required class="w-full pl-10 pr-8 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition-all appearance-none">
+                                    <option value="" disabled selected>Pilih kelas</option>
+                                    <option value="Kelas 1 A">Kelas 1 A</option>
+                                    <option value="Kelas 1 B">Kelas 1 B</option>
+                                    <option value="Kelas 2 A">Kelas 2 A</option>
+                                    <option value="Kelas 2 B">Kelas 2 B</option>
+                                    <option value="Kelas 3 A">Kelas 3 A</option>
+                                    <option value="Kelas 3 B">Kelas 3 B</option>
+                                    <option value="Kelas 4 A" selected>Kelas 4 A</option>
+                                    <option value="Kelas 4 B">Kelas 4 B</option>
+                                    <option value="Kelas 5 A">Kelas 5 A</option>
+                                    <option value="Kelas 5 B">Kelas 5 B</option>
+                                    <option value="Kelas 6 A">Kelas 6 A</option>
+                                    <option value="Kelas 6 B">Kelas 6 B</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input No Absen -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" for="noAbsen">
+                                NO ABSEN
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-list-ol text-sm"></i>
+                                </div>
+                                <input type="number" id="noAbsen" required min="1" max="50" placeholder="Contoh: 07" 
+                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition-all placeholder:text-slate-400">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Mata Pelajaran -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" for="mapel">
+                            MATA PELAJARAN
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-book-open text-sm"></i>
+                            </div>
+                            <input type="text" id="mapel" required value="Matematika" placeholder="Ketik nama mata pelajaran" 
+                                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition-all placeholder:text-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- Input Bab / Materi Ujian -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" for="bab">
+                            BAB / MATERI UJIAN
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-file-signature text-sm"></i>
+                            </div>
+                            <input type="text" id="bab" required value="Operasi Hitung & Desimal Pecahan" placeholder="Ketik bab/materi" 
+                                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition-all placeholder:text-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-3">
+                        <button type="submit" class="w-full py-3.5 px-6 bg-gradient-to-r from-brand-900 to-blue-800 hover:from-blue-900 hover:to-brand-900 text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center space-x-2 text-base tracking-wide">
+                            <span>MULAI UJIAN</span>
+                            <i class="fa-solid fa-circle-play text-amber-400 ml-1 text-lg"></i>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        
+            <!-- Google Sheets Direct Link & Config Badge -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+                <a href="https://docs.google.com/spreadsheets/d/1x3P4QYvPJWN8kBYssc1cDjXFyuUr5QQSQqea_osvi4A/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-800/90 hover:bg-slate-800 text-amber-400 text-xs font-bold rounded-xl border border-slate-700/80 backdrop-blur transition-all shadow-md">
+                    <i class="fa-solid fa-file-excel text-emerald-400 text-sm"></i>
+                    <span>Buka Rekap Nilai (Google Sheets)</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <button onclick="openScriptModal()" class="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800/60 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold rounded-xl border border-slate-700/60 backdrop-blur transition-all" title="Atur Web App URL Google Apps Script">
+                    <i class="fa-solid fa-gear text-amber-400"></i>
+                    <span id="script-status-badge">Script URL: Terhubung ✓</span>
+                </button>
+            </div>
+
+            <p class="text-center text-xs text-slate-300 mt-3 font-medium opacity-80">
+                &copy; 2026 CBT Sahabat SDN Gondang 1. All Rights Reserved.
+            </p>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- MODAL SETTING SCRIPT URL GOOGLE SHEETS -->
+        <!-- ========================================== -->
+        <div id="script-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-slate-100 text-slate-800 relative animate-in fade-in zoom-in duration-200">
+                <button onclick="closeScriptModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Pengaturan Auto-Save Spreadsheet</h3>
+                        <p class="text-xs text-slate-500">Hubungkan CBT dengan Google Sheets Anda</p>
+                    </div>
+                </div>
+
+                <!-- Visual Status Indicator -->
+                <div id="modal-status-box" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2 mb-4 font-semibold">
+                    <i id="modal-status-icon" class="fa-solid fa-circle-check text-emerald-600 text-base"></i>
+                    <span id="modal-status-text">Status: Web App URL Tersimpan & Siap Digunakan!</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="input-script-url">
+                            Google Apps Script Web App URL:
+                        </label>
+                        <input type="url" id="input-script-url" placeholder="https://script.google.com/macros/s/.../exec" 
+                            class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+
+                    <!-- Guidance Accordion -->
+                    <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600">
+                        <summary class="font-bold text-blue-700 cursor-pointer flex items-center justify-between">
+                            <span><i class="fa-solid fa-code text-xs mr-1"></i> Kode Google Apps Script (Copy & Paste)</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </summary>
+                        <div class="mt-2 space-y-2 text-[11px] font-mono bg-slate-900 text-slate-200 p-3 rounded-lg overflow-x-auto">
+<pre>function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.waktuSelesai,
+    data.nama,
+    data.kelas,
+    data.noAbsen,
+    data.mapel,
+    data.bab,
+    data.nilai,
+    data.ringkasan
+  ]);
+  return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+}</pre>
+                        </div>
+                        <p class="mt-2 text-[11px] text-slate-500">
+                            *Pastikan saat Deploy pilih <b>Execute as: Me</b> dan <b>Who has access: Anyone</b>.
+                        </p>
+                    </details>
+
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="saveScriptUrl()" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Simpan Web App URL</span>
+                        </button>
+                        <button onclick="clearScriptUrl()" class="px-4 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition-all">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: CBT EXAM INTERFACE (HIDDEN BY DEFAULT) -->
+        <!-- ========================================== -->
+        <div id="exam-view" class="hidden w-full max-w-7xl mx-auto flex-col flex-grow gap-4 min-h-[calc(100vh-2rem)] py-2">
+            
+            <!-- Top Navigation Header Info -->
+            <header class="bg-slate-900/95 text-white p-4 rounded-2xl shadow-xl border border-slate-700/50 backdrop-blur flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-inner">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <h2 id="disp-student-name" class="font-bold text-base text-white leading-tight">Nama Siswa</h2>
+                        <p class="text-xs text-slate-300 flex items-center gap-2 mt-0.5">
+                            <span id="disp-student-class" class="bg-blue-900/80 text-blue-200 px-2 py-0.5 rounded text-[11px] font-semibold">Kelas X</span>
+                            <span id="disp-student-no" class="text-slate-300">Absen: --</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Subject Badge -->
+                    <div class="hidden sm:block text-right pr-3 border-r border-slate-700">
+                        <p id="disp-mapel" class="text-xs font-bold text-amber-400">Matematika</p>
+                        <p id="disp-bab" class="text-[11px] text-slate-300 truncate max-w-[220px]">Materi Ujian</p>
+                    </div>
+
+                    <!-- Countdown Timer -->
+                    <div class="bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center space-x-2.5 shadow-inner">
+                        <i class="fa-solid fa-clock text-amber-400 animate-pulse text-base"></i>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase font-semibold leading-none">Sisa Waktu</p>
+                            <span id="timer" class="font-mono font-bold text-lg text-white leading-none">60:00</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Grid (Full Width 12 Columns Layout) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-grow items-stretch">
+                
+                <!-- Left Panel: Question Box & Choices (8-9 Cols) -->
+                <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4 flex-grow">
+                    <div class="glass-card rounded-2xl p-5 sm:p-8 border border-slate-200 flex-grow flex flex-col justify-between shadow-xl">
+                        
+                        <!-- Question Header -->
+                        <div>
+                            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
+                                    <i class="fa-solid fa-file-lines text-blue-600"></i>
+                                    Soal No. <span id="current-q-num">1</span> dari <span id="total-q-num">40</span>
+                                </span>
+                                
+                                <button onclick="toggleDoubtful()" id="btn-doubt" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-300 text-amber-700 bg-amber-50 hover:bg-amber-100 transition-all flex items-center gap-1.5">
+                                    <i class="fa-regular fa-square" id="doubt-icon"></i>
+                                    <span>Ragu-ragu</span>
+                                </button>
+                            </div>
+
+                            <!-- Question Text -->
+                            <div class="text-base sm:text-xl font-medium text-slate-800 leading-relaxed mb-4" id="question-text">
+                                Loading question...
+                            </div>
+
+                            <!-- Question Illustration / Diagram (If Any) -->
+                            <div id="question-illustration" class="hidden my-4 p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col items-center justify-center">
+                            </div>
+
+                            <!-- Options List -->
+                            <div id="options-container" class="space-y-3 my-4">
+                                <!-- Options dynamically rendered -->
+                            </div>
+                        </div>
+
+                        <!-- Footer Navigation Buttons -->
+                        <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 mt-6">
+                            <button onclick="prevQuestion()" id="btn-prev" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold rounded-xl transition-all flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Sebelumnya</span>
+                            </button>
+
+                            <button onclick="nextQuestion()" id="btn-next" class="px-7 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition-all shadow-md flex items-center gap-2 ml-auto">
+                                <span>Selanjutnya</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                            <button onclick="confirmSubmitExam()" id="btn-finish" class="hidden px-7 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl transition-all shadow-md items-center gap-2 ml-auto">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Selesai Ujian</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Panel: Number Navigator Grid (3-4 Cols) -->
+                <div class="lg:col-span-4 xl:col-span-3 flex flex-col">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xl flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-grip text-blue-600"></i>
+                                Navigasi Soal (40 Soal)
+                            </h3>
+                            
+                            <!-- Grid Buttons -->
+                            <div id="nav-grid" class="grid grid-cols-4 sm:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5 gap-2 max-h-[420px] overflow-y-auto pr-1">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Legend Status -->
+                        <div class="mt-6 pt-4 border-t border-slate-200 space-y-2.5 text-xs font-medium text-slate-600">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-lg bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold shadow-sm">1</span>
+                                <span>Sudah Dijawab</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center text-[10px] font-bold shadow-sm">2</span>
+                                <span>Ragu-Ragu</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-lg bg-slate-100 border border-slate-300 text-slate-600 flex items-center justify-center text-[10px] font-bold">3</span>
+                                <span>Belum Dijawab</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW 3: RESULT / SCORE MODAL SUMMARY -->
+        <!-- ========================================== -->
+        <div id="result-view" class="hidden w-full max-w-xl mx-auto my-auto transition-all duration-300">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/40 shadow-2xl text-center">
+                
+                <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600 text-3xl shadow-inner border border-emerald-200">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <h2 class="text-2xl font-extrabold text-slate-800">Ujian Selesai!</h2>
+                <p class="text-sm text-slate-500 mb-6">Terima kasih telah menyelesaikan ujian ini tepat waktu.</p>
+
+                <!-- Student summary info card -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6 text-left space-y-2 text-sm">
+                    <div class="flex justify-between border-b border-slate-200 pb-2">
+                        <span class="text-slate-500 font-medium">Nama Siswa:</span>
+                        <span id="res-nama" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-200 pb-2">
+                        <span class="text-slate-500 font-medium">Kelas / Absen:</span>
+                        <span id="res-kelas" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-200 pb-2">
+                        <span class="text-slate-500 font-medium">Mata Pelajaran:</span>
+                        <span id="res-mapel" class="font-bold text-blue-700">-</span>
+                    </div>
+                </div>
+
+                <!-- Big Score Display -->
+                <div class="bg-gradient-to-br from-brand-900 to-blue-800 text-white rounded-2xl p-6 mb-4 shadow-lg">
+                    <p class="text-xs uppercase tracking-widest text-blue-200 font-bold mb-1">Nilai Akhir Anda</p>
+                    <div class="text-5xl font-extrabold text-amber-400 my-1" id="res-score">100</div>
+                    <p class="text-xs text-slate-200" id="res-summary">Benar 40 dari 40 Soal</p>
+                </div>
+
+                <!-- Action Button -->
+                <button onclick="resetExam()" class="w-full py-3.5 px-6 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Kembali ke Halaman Utama</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Database Bank Soal Pecahan lengkap (Soal 1 s.d 40)
+        const examQuestions = [
+            // Bagian A: Penjumlahan dan Pengurangan Pecahan (1-15)
+            {
+                id: 1,
+                question: "Hasil dari 1/4 + 2/4 adalah ...",
+                options: [
+                    { key: "A", text: "3/8" },
+                    { key: "B", text: "3/4" },
+                    { key: "C", text: "1/2" },
+                    { key: "D", text: "2/4" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 2,
+                question: "Hasil dari 3/5 + 1/10 adalah ...",
+                options: [
+                    { key: "A", text: "4/15" },
+                    { key: "B", text: "7/10" },
+                    { key: "C", text: "4/10" },
+                    { key: "D", text: "7/15" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 3,
+                question: "Hasil sederhana dari 5/6 - 2/6 adalah ...",
+                options: [
+                    { key: "A", text: "1/3" },
+                    { key: "B", text: "1/2" },
+                    { key: "C", text: "3/12" },
+                    { key: "D", text: "2/3" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 4,
+                question: "Hasil dari 7/8 - 1/4 adalah ...",
+                options: [
+                    { key: "A", text: "6/4" },
+                    { key: "B", text: "5/8" },
+                    { key: "C", text: "3/8" },
+                    { key: "D", text: "1/2" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 5,
+                question: "Hasil dari 1 1/3 + 2/3 adalah ...",
+                options: [
+                    { key: "A", text: "1" },
+                    { key: "B", text: "1 2/3" },
+                    { key: "C", text: "2" },
+                    { key: "D", text: "2 1/3" }
+                ],
+                correct: "C"
+            },
+            {
+                id: 6,
+                question: "Ibu membeli 1/2 kg gula dan 3/4 kg tepung. Total berat belanjaan Ibu adalah ... kg.",
+                options: [
+                    { key: "A", text: "1 1/4" },
+                    { key: "B", text: "4/6" },
+                    { key: "C", text: "1 1/2" },
+                    { key: "D", text: "3/4" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 7,
+                question: "Hasil dari 2 1/2 - 1 1/4 adalah ...",
+                options: [
+                    { key: "A", text: "1 1/4" },
+                    { key: "B", text: "1 1/2" },
+                    { key: "C", text: "3/4" },
+                    { key: "D", text: "1" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 8,
+                question: "Hasil dari 2/3 + 1/4 adalah ...",
+                options: [
+                    { key: "A", text: "3/7" },
+                    { key: "B", text: "11/12" },
+                    { key: "C", text: "3/12" },
+                    { key: "D", text: "8/12" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 9,
+                question: "Hasil sederhana dari 5/6 - 1/3 adalah ...",
+                options: [
+                    { key: "A", text: "1/3" },
+                    { key: "B", text: "1/2" },
+                    { key: "C", text: "2/3" },
+                    { key: "D", text: "1/6" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 10,
+                question: "Hasil pecahan campuran dari 3 - 2/5 adalah ...",
+                options: [
+                    { key: "A", text: "2 3/5" },
+                    { key: "B", text: "2 2/5" },
+                    { key: "C", text: "1 3/5" },
+                    { key: "D", text: "3 3/5" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 11,
+                question: "Ani memiliki tali sepanjang 4/5 meter. Dipotong sepanjang 1/2 meter. Sisa tali Ani adalah ... meter.",
+                options: [
+                    { key: "A", text: "3/3" },
+                    { key: "B", text: "3/10" },
+                    { key: "C", text: "3/5" },
+                    { key: "D", text: "1/10" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 12,
+                question: "Hasil pecahan campuran dari 2 1/5 + 3 2/5 adalah ...",
+                options: [
+                    { key: "A", text: "5 3/10" },
+                    { key: "B", text: "5 3/5" },
+                    { key: "C", text: "6 3/5" },
+                    { key: "D", text: "5 1/5" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 13,
+                question: "Hasil dari 3/4 - 1/3 adalah ...",
+                options: [
+                    { key: "A", text: "2/1" },
+                    { key: "B", text: "5/12" },
+                    { key: "C", text: "2/12" },
+                    { key: "D", text: "7/12" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 14,
+                question: "Pak Tani memiliki lahan seluas 1 1/2 hektar. Ia menanami 1 1/4 hektar dengan padi. Sisa lahan yang belum ditanami adalah ... hektar.",
+                options: [
+                    { key: "A", text: "1/2" },
+                    { key: "B", text: "1/4" },
+                    { key: "C", text: "3/4" },
+                    { key: "D", text: "1/8" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 15,
+                question: "Hasil dari 1/2 + 1/3 + 1/6 adalah ...",
+                options: [
+                    { key: "A", text: "5/6" },
+                    { key: "B", text: "2/3" },
+                    { key: "C", text: "1" },
+                    { key: "D", text: "1 1/6" }
+                ],
+                correct: "C"
+            },
+
+            // Bagian B: Perkalian Pecahan dengan Bilangan Asli (16-25)
+            {
+                id: 16,
+                question: "Hasil dari 3 × 1/4 adalah ...",
+                options: [
+                    { key: "A", text: "3/12" },
+                    { key: "B", text: "3/4" },
+                    { key: "C", text: "1 1/4" },
+                    { key: "D", text: "1/12" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 17,
+                question: "Hasil pecahan campuran dari 5 × 2/3 adalah ...",
+                options: [
+                    { key: "A", text: "3 1/3" },
+                    { key: "B", text: "2 2/3" },
+                    { key: "C", text: "2 1/3" },
+                    { key: "D", text: "3 2/3" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 18,
+                question: "Hasil pecahan biasa paling sederhana dari 3/8 × 4 adalah ...",
+                options: [
+                    { key: "A", text: "3/4" },
+                    { key: "B", text: "3/2" },
+                    { key: "C", text: "7/8" },
+                    { key: "D", text: "2" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 19,
+                question: "Setiap hari Budi minum 1/2 liter susu. Berapa liter susu yang diminum Budi dalam 6 hari?",
+                options: [
+                    { key: "A", text: "2 liter" },
+                    { key: "B", text: "3 liter" },
+                    { key: "C", text: "4 liter" },
+                    { key: "D", text: "5 liter" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 20,
+                question: "Hasil pecahan campuran dari 6 × 2/5 adalah ...",
+                options: [
+                    { key: "A", text: "2 2/5" },
+                    { key: "B", text: "12 1/5" },
+                    { key: "C", text: "1 2/5" },
+                    { key: "D", text: "2 4/5" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 21,
+                question: "Hasil dari 5/6 × 12 adalah ...",
+                options: [
+                    { key: "A", text: "60" },
+                    { key: "B", text: "10" },
+                    { key: "C", text: "12" },
+                    { key: "D", text: "8" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 22,
+                question: "Sebuah resep membutuhkan 3/4 kg gula. Jika ibu ingin membuat 8 porsi resep tersebut, gula yang dibutuhkan adalah ... kg.",
+                options: [
+                    { key: "A", text: "6" },
+                    { key: "B", text: "5" },
+                    { key: "C", text: "4" },
+                    { key: "D", text: "8" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 23,
+                question: "Hasil dari 10 × 3/5 adalah ...",
+                options: [
+                    { key: "A", text: "5" },
+                    { key: "B", text: "6" },
+                    { key: "C", text: "30" },
+                    { key: "D", text: "15" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 24,
+                question: "Hasil dari 4 × 1 1/2 adalah ...",
+                options: [
+                    { key: "A", text: "4 1/2" },
+                    { key: "B", text: "5" },
+                    { key: "C", text: "6" },
+                    { key: "D", text: "8" }
+                ],
+                correct: "C"
+            },
+            {
+                id: 25,
+                question: "Hasil pecahan biasa paling sederhana dari 7/10 × 5 adalah ...",
+                options: [
+                    { key: "A", text: "7/2" },
+                    { key: "B", text: "35/10" },
+                    { key: "C", text: "7/50" },
+                    { key: "D", text: "12/10" }
+                ],
+                correct: "A"
+            },
+
+            // Bagian C: Pembagian Pecahan dengan Bilangan Asli (26-33)
+            {
+                id: 26,
+                question: "Hasil dari 1/2 ÷ 2 adalah ...",
+                options: [
+                    { key: "A", text: "1" },
+                    { key: "B", text: "1/4" },
+                    { key: "C", text: "2/2" },
+                    { key: "D", text: "2" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 27,
+                question: "Hasil pecahan bentuk paling sederhana dari 3/4 ÷ 3 adalah ...",
+                options: [
+                    { key: "A", text: "1/4" },
+                    { key: "B", text: "9/4" },
+                    { key: "C", text: "1/3" },
+                    { key: "D", text: "3/7" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 28,
+                question: "Ibu memiliki 1/3 bagian kue. Kue tersebut dibagikan sama rata kepada 2 anaknya. Setiap anak mendapatkan ... bagian kue.",
+                options: [
+                    { key: "A", text: "2/3" },
+                    { key: "B", text: "1/6" },
+                    { key: "C", text: "1/5" },
+                    { key: "D", text: "1/2" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 29,
+                question: "Hasil pecahan bentuk paling sederhana dari 4/5 ÷ 2 adalah ...",
+                options: [
+                    { key: "A", text: "2/5" },
+                    { key: "B", text: "8/5" },
+                    { key: "C", text: "1/5" },
+                    { key: "D", text: "4/10" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 30,
+                question: "Hasil pecahan bentuk paling sederhana dari 6/7 ÷ 3 adalah ...",
+                options: [
+                    { key: "A", text: "2/7" },
+                    { key: "B", text: "18/7" },
+                    { key: "C", text: "2/21" },
+                    { key: "D", text: "1/7" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 31,
+                question: "Tali sepanjang 5/6 meter dipotong menjadi 5 bagian sama panjang. Panjang setiap potongan tali adalah ... meter.",
+                options: [
+                    { key: "A", text: "1/5" },
+                    { key: "B", text: "1/6" },
+                    { key: "C", text: "25/6" },
+                    { key: "D", text: "1/30" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 32,
+                question: "Hasil dari 1 1/2 ÷ 3 adalah ...",
+                options: [
+                    { key: "A", text: "1/2" },
+                    { key: "B", text: "1" },
+                    { key: "C", text: "3/2" },
+                    { key: "D", text: "1/3" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 33,
+                question: "Hasil pecahan bentuk paling sederhana dari 8/9 ÷ 4 adalah ...",
+                options: [
+                    { key: "A", text: "2/9" },
+                    { key: "B", text: "32/9" },
+                    { key: "C", text: "1/9" },
+                    { key: "D", text: "4/9" }
+                ],
+                correct: "A"
+            },
+
+            // Bagian D: Mengubah Pecahan Menjadi Desimal (34-40)
+            {
+                id: 34,
+                question: "Bentuk desimal dari 1/2 adalah ...",
+                options: [
+                    { key: "A", text: "0,2" },
+                    { key: "B", text: "0,5" },
+                    { key: "C", text: "0,25" },
+                    { key: "D", text: "0,05" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 35,
+                question: "Bentuk desimal dari 1/4 adalah ...",
+                options: [
+                    { key: "A", text: "0,4" },
+                    { key: "B", text: "0,14" },
+                    { key: "C", text: "0,25" },
+                    { key: "D", text: "0,75" }
+                ],
+                correct: "C"
+            },
+            {
+                id: 36,
+                question: "Bentuk desimal dari 3/4 adalah ...",
+                options: [
+                    { key: "A", text: "0,34" },
+                    { key: "B", text: "0,75" },
+                    { key: "C", text: "0,3" },
+                    { key: "D", text: "0,8" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 37,
+                question: "Bentuk desimal dari 1/5 adalah ...",
+                options: [
+                    { key: "A", text: "0,15" },
+                    { key: "B", text: "0,5" },
+                    { key: "C", text: "0,2" },
+                    { key: "D", text: "0,02" }
+                ],
+                correct: "C"
+            },
+            {
+                id: 38,
+                question: "Bentuk desimal dari 3/10 adalah ...",
+                options: [
+                    { key: "A", text: "0,03" },
+                    { key: "B", text: "0,3" },
+                    { key: "C", text: "3,0" },
+                    { key: "D", text: "0,33" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 39,
+                question: "Bentuk desimal dari 5/8 adalah ...",
+                options: [
+                    { key: "A", text: "0,625" },
+                    { key: "B", text: "0,58" },
+                    { key: "C", text: "0,5" },
+                    { key: "D", text: "0,85" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 40,
+                question: "Bentuk desimal dari pecahan campuran 2 1/2 adalah ...",
+                options: [
+                    { key: "A", text: "2,12" },
+                    { key: "B", text: "2,2" },
+                    { key: "C", text: "2,5" },
+                    { key: "D", text: "2,25" }
+                ],
+                correct: "C"
+            }
+        ];
+
+        // Application State
+        let state = {
+            studentName: '',
+            studentClass: '',
+            studentNo: '',
+            mapel: '',
+            bab: '',
+            questions: [],
+            currentIdx: 0,
+            answers: {},      // { 0: 'B', 1: 'A' }
+            doubtful: {},     // { 0: true }
+            timerSeconds: 3600, // 60 mins for 40 questions
+            timerInterval: null
+        };
+
+        // Default Configured Google Apps Script Endpoint
+        const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPWKLBqetWdke0hq_XKGhq5RxF0n5bb63zZfvEurx8twaKDDfglS5Ofzcb-QVCigsq/exec";
+
+        // Fungsi Otomatis Mengubah Format Teks Pecahan (1/4, 1 1/2) Menjadi Pecahan Vertikal
+        function formatFractions(str) {
+            if (!str || typeof str !== 'string') return str;
+            
+            // Format Pecahan Campuran (contoh: "1 1/3", "2 1/2")
+            let formatted = str.replace(/(\b\d+)\s+(\d+)\/(\d+)/g, function(match, whole, num, den) {
+                return `<span class="mixed-frac"><span class="mr-1 font-bold text-base sm:text-lg">${whole}</span><span class="frac"><span class="top">${num}</span><span class="bottom">${den}</span></span></span>`;
+            });
+
+            // Format Pecahan Biasa (contoh: "1/4", "2/4", "3/5")
+            formatted = formatted.replace(/(\b\d+)\/(\d+)/g, function(match, num, den) {
+                return `<span class="frac"><span class="top">${num}</span><span class="bottom">${den}</span></span>`;
+            });
+
+            return formatted;
+        }
+
+        // Helper safely retrieving from localStorage with fallback
+        function getSavedScriptUrl() {
+            try {
+                return localStorage.getItem('cbt_script_url') || DEFAULT_SCRIPT_URL;
+            } catch (e) {
+                console.warn('LocalStorage access error:', e);
+                return window.cbtScriptUrlFallback || DEFAULT_SCRIPT_URL;
+            }
+        }
+
+        // Helper safely saving to localStorage
+        function setSavedScriptUrl(url) {
+            window.cbtScriptUrlFallback = url;
+            try {
+                localStorage.setItem('cbt_script_url', url);
+            } catch (e) {
+                console.warn('LocalStorage save error:', e);
+            }
+        }
+
+        let googleScriptUrl = getSavedScriptUrl();
+
+        function openScriptModal() {
+            const modal = document.getElementById('script-modal');
+            const input = document.getElementById('input-script-url');
+            input.value = googleScriptUrl;
+            updateModalStatusDisplay();
+            modal.classList.remove('hidden');
+        }
+
+        function closeScriptModal() {
+            document.getElementById('script-modal').classList.add('hidden');
+        }
+
+        function updateModalStatusDisplay() {
+            const statusBox = document.getElementById('modal-status-box');
+            const statusIcon = document.getElementById('modal-status-icon');
+            const statusText = document.getElementById('modal-status-text');
+            const badge = document.getElementById('script-status-badge');
+
+            if (googleScriptUrl && googleScriptUrl.trim().startsWith('http')) {
+                statusBox.className = "p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2 mb-4 font-semibold";
+                statusIcon.className = "fa-solid fa-circle-check text-emerald-600 text-base";
+                statusText.innerText = "Status: Web App URL Tersimpan & Siap Digunakan!";
+                if (badge) badge.innerText = "Script URL: Terhubung ✓";
+            } else {
+                statusBox.className = "p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2 mb-4 font-semibold";
+                statusIcon.className = "fa-solid fa-triangle-exclamation text-amber-600 text-base";
+                statusText.innerText = "Status: Web App URL Belum Tersimpan / Belum Diisi";
+                if (badge) badge.innerText = "Setting Web App URL";
+            }
+        }
+
+        function saveScriptUrl() {
+            const input = document.getElementById('input-script-url');
+            const val = input.value.trim();
+
+            if (!val) {
+                alert("Silakan masukkan URL Web App Google Apps Script!");
+                return;
+            }
+
+            googleScriptUrl = val;
+            setSavedScriptUrl(val);
+            updateModalStatusDisplay();
+            alert("Web App URL Berhasil Tersimpan!");
+            closeScriptModal();
+        }
+
+        function clearScriptUrl() {
+            if (confirm("Reset URL Script ke nilai awal?")) {
+                googleScriptUrl = DEFAULT_SCRIPT_URL;
+                setSavedScriptUrl(DEFAULT_SCRIPT_URL);
+                document.getElementById('input-script-url').value = DEFAULT_SCRIPT_URL;
+                updateModalStatusDisplay();
+            }
+        }
+
+        async function sendToGoogleSheets(payload) {
+            if (!googleScriptUrl || !googleScriptUrl.trim()) return;
+
+            try {
+                await fetch(googleScriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.error("Gagal mengirim ke Google Sheets:", err);
+            }
+        }
+
+        function handleStartExam(event) {
+            event.preventDefault();
+            
+            // Get inputs
+            state.studentName = document.getElementById('nama').value.trim();
+            state.studentClass = document.getElementById('kelas').value;
+            state.studentNo = document.getElementById('noAbsen').value;
+            state.mapel = document.getElementById('mapel').value.trim();
+            state.bab = document.getElementById('bab').value.trim();
+
+            // Load questions
+            state.questions = examQuestions;
+            state.currentIdx = 0;
+            state.answers = {};
+            state.doubtful = {};
+
+            // Update UI Displays
+            document.getElementById('disp-student-name').innerText = state.studentName;
+            document.getElementById('disp-student-class').innerText = state.studentClass;
+            document.getElementById('disp-student-no').innerText = `Absen: ${state.studentNo}`;
+            document.getElementById('disp-mapel').innerText = state.mapel;
+            document.getElementById('disp-bab').innerText = state.bab;
+
+            // Switch views
+            document.getElementById('portal-view').classList.add('hidden');
+            document.getElementById('exam-view').classList.remove('hidden');
+            document.getElementById('exam-view').classList.add('flex');
+
+            // Render navigation grid & first question
+            renderNavGrid();
+            renderQuestion();
+            startTimer();
+        }
+
+        // Timer Functionality
+        function startTimer() {
+            clearInterval(state.timerInterval);
+            state.timerSeconds = 3600; // 60 minutes
+            updateTimerDisplay();
+
+            state.timerInterval = setInterval(() => {
+                state.timerSeconds--;
+                updateTimerDisplay();
+
+                if (state.timerSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    alert("Waktu ujian telah habis!");
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(state.timerSeconds / 60);
+            const seconds = state.timerSeconds % 60;
+            const timerEl = document.getElementById('timer');
+            timerEl.innerText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            if (state.timerSeconds < 300) { // last 5 minutes
+                timerEl.classList.add('text-red-400');
+            } else {
+                timerEl.classList.remove('text-red-400');
+            }
+        }
+
+        function renderQuestion() {
+            const q = state.questions[state.currentIdx];
+            
+            document.getElementById('current-q-num').innerText = state.currentIdx + 1;
+            document.getElementById('total-q-num').innerText = state.questions.length;
+            document.getElementById('question-text').innerHTML = formatFractions(q.question);
+
+            // Illustration handling (if any)
+            const illusContainer = document.getElementById('question-illustration');
+            illusContainer.classList.add('hidden');
+
+            // Options container
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const selectedAnswer = state.answers[state.currentIdx];
+
+            q.options.forEach(opt => {
+                const isChecked = selectedAnswer === opt.key;
+                const optId = `opt_${state.currentIdx}_${opt.key}`;
+
+                const optHtml = `
+                    <div class="custom-radio">
+                        <input type="radio" id="${optId}" name="questionOption" value="${opt.key}" 
+                            ${isChecked ? 'checked' : ''} onchange="selectOption('${opt.key}')" class="hidden">
+                        <label for="${optId}" class="flex items-center p-3.5 sm:p-4 bg-slate-50 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-blue-400 hover:bg-slate-100 transition-all">
+                            <span class="option-badge w-8 h-8 rounded-lg bg-slate-200 border border-slate-300 text-slate-700 font-bold flex items-center justify-center mr-3 text-sm transition-colors flex-shrink-0">
+                                ${opt.key}
+                            </span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">${formatFractions(opt.text)}</span>
+                        </label>
+                    </div>
+                `;
+                optionsContainer.insertAdjacentHTML('beforeend', optHtml);
+            });
+
+            // Doubtful button state update
+            const doubtBtn = document.getElementById('btn-doubt');
+            const doubtIcon = document.getElementById('doubt-icon');
+            if (state.doubtful[state.currentIdx]) {
+                doubtBtn.className = "text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-500 text-amber-900 bg-amber-300 hover:bg-amber-400 transition-all flex items-center gap-1.5 shadow-sm";
+                doubtIcon.className = "fa-solid fa-square-check text-amber-900";
+            } else {
+                doubtBtn.className = "text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-300 text-amber-700 bg-amber-50 hover:bg-amber-100 transition-all flex items-center gap-1.5";
+                doubtIcon.className = "fa-regular fa-square";
+            }
+
+            // Button Prev / Next / Finish state
+            const prevBtn = document.getElementById('btn-prev');
+            const nextBtn = document.getElementById('btn-next');
+            const finishBtn = document.getElementById('btn-finish');
+
+            prevBtn.disabled = state.currentIdx === 0;
+
+            if (state.currentIdx === state.questions.length - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+                finishBtn.classList.add('flex');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+                finishBtn.classList.remove('flex');
+            }
+
+            updateNavGridHighlight();
+        }
+
+        // Selection & Doubtful Handlers
+        function selectOption(key) {
+            state.answers[state.currentIdx] = key;
+            renderNavGrid();
+        }
+
+        function toggleDoubtful() {
+            state.doubtful[state.currentIdx] = !state.doubtful[state.currentIdx];
+            renderQuestion();
+            renderNavGrid();
+        }
+
+        function prevQuestion() {
+            if (state.currentIdx > 0) {
+                state.currentIdx--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIdx < state.questions.length - 1) {
+                state.currentIdx++;
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            state.currentIdx = index;
+            renderQuestion();
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = '';
+
+            state.questions.forEach((_, idx) => {
+                const isAnswered = state.answers.hasOwnProperty(idx);
+                const isDoubt = state.doubtful[idx];
+                const isCurrent = idx === state.currentIdx;
+
+                let btnClass = "bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200";
+                
+                if (isDoubt) {
+                    btnClass = "bg-amber-400 text-slate-900 font-bold border-amber-500 shadow-sm";
+                } else if (isAnswered) {
+                    btnClass = "bg-blue-600 text-white font-bold border-blue-700 shadow-sm";
+                }
+
+                if (isCurrent) {
+                    btnClass += " ring-2 ring-offset-2 ring-amber-400 scale-105";
+                }
+
+                const btnHtml = `
+                    <button onclick="jumpToQuestion(${idx})" class="w-full h-10 rounded-xl text-sm font-bold transition-all flex items-center justify-center ${btnClass}">
+                        ${idx + 1}
+                    </button>
+                `;
+                grid.insertAdjacentHTML('beforeend', btnHtml);
+            });
+        }
+
+        function updateNavGridHighlight() {
+            renderNavGrid();
+        }
+
+        function confirmSubmitExam() {
+            const unansweredCount = state.questions.length - Object.keys(state.answers).length;
+            let message = "Apakah Anda yakin ingin menyelesaikan ujian?";
+            
+            if (unansweredCount > 0) {
+                message = `Masih ada ${unansweredCount} soal yang belum dijawab. Yakin ingin menyelesaikan ujian?`;
+            }
+
+            if (confirm(message)) {
+                submitExam();
+            }
+        }
+
+        function submitExam() {
+            clearInterval(state.timerInterval);
+
+            let correctCount = 0;
+            state.questions.forEach((q, idx) => {
+                if (state.answers[idx] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            // Calculate score scaled to 100
+            const score = Math.round((correctCount / state.questions.length) * 100);
+
+            // Populate result screen
+            document.getElementById('res-nama').innerText = state.studentName;
+            document.getElementById('res-kelas').innerText = `${state.studentClass} (Absen: ${state.studentNo})`;
+            document.getElementById('res-mapel').innerText = state.mapel;
+            document.getElementById('res-score').innerText = score;
+            document.getElementById('res-summary').innerText = `Benar ${correctCount} dari ${state.questions.length} Soal`;
+
+            // Display Result View
+            document.getElementById('exam-view').classList.add('hidden');
+            document.getElementById('exam-view').classList.remove('flex');
+            document.getElementById('result-view').classList.remove('hidden');
+
+            // Trigger Google Sheets auto-recap submission
+            const recapPayload = {
+                waktuSelesai: new Date().toLocaleString('id-ID'),
+                nama: state.studentName,
+                kelas: state.studentClass,
+                noAbsen: state.studentNo,
+                mapel: state.mapel,
+                bab: state.bab,
+                nilai: score,
+                ringkasan: `Benar ${correctCount} dari ${state.questions.length}`
+            };
+            sendToGoogleSheets(recapPayload);
+        }
+
+        function resetExam() {
+            document.getElementById('result-view').classList.add('hidden');
+            document.getElementById('portal-view').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            updateModalStatusDisplay();
+        };
+    </script>
+</body>
+</html>
